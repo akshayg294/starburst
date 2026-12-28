@@ -1,0 +1,6 @@
+# Training labels in the oriented-box format of Ultralytics YOLO, one file a frame.
+# YOLO looks for the pictures beside the labels. They are not included because of their size.
+# Save each raw frame as images/train/<frame>.png or images/val/<frame>.png to use the labels.
+train: images/train
+val: images/val
+names: {0: blob, 1: streak}

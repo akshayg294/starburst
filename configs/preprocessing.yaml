@@ -1,0 +1,15 @@
+# From raw counts to an image in units of the noise
+sky:
+  # Level and noise of the sky in each mesh cell
+  mesh_px: 64
+  steps: 16  # number of points read from the histogram
+  top_quantile: 0.97
+  usable_share: [0.005, 0.98]
+
+  # Stripes
+  stripe_window: 65
+  stripe_clip: 3.0
+
+  # Hot pixels: brighter than hot_snr, with neighbours below hot_ratio of their brightness
+  hot_snr: 8.0
+  hot_ratio: 0.4

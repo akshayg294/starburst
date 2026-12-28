@@ -1,0 +1,34 @@
+# Which streaks are real, explained in src/starburst/truth.py
+truth:
+  streak_snr: 10.0
+  star_share: 0.3  # stars explain less than this share of the light
+  max_left: 0.25  # less than this share of the light is left in other frames
+  doubtful_left: 0.5  # below this share, a candidate is at least not sure
+  neighbour_px: 400
+  min_neighbours: 6
+  star_reach_fwhm: 1.5
+  required_star_snr: 6.0
+
+# Linking the streaks of one satellite, with errors as a share plus a number of pixels
+motion:
+  exposure_s: 0.2
+  max_gap_s: 45
+  length_error: 0.12
+  length_error_px: 2.0
+  drift: 0.03
+  drift_px: 10
+  max_turn_deg: 4
+  end_error_px: 1.0
+  seed: 11
+
+# Matching detections to the truth, and the steps of the result tables
+evaluation:
+  match_fwhm: 1.5
+  match_slide: 0.5  # allowed shift along a streak, as a share of its length
+  match_turn_deg: 10
+  snr_steps:
+    blob: [4, 5, 6, 7, 8, 10, 15, 30, 60]
+    streak: [5, 7, 9, 12, 16, 25, 50, 150, 10000]
+  length_steps: [3, 5, 8]
+  length_snr_steps: [8, 12, 16, 20, 30, 50, 200]
+  faintest: 5

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.*_cache/
+.ipynb_checkpoints/
+*.zip
+data/
+outputs/overlays/
+outputs/predictions/
+outputs/weights/*.pt
+!outputs/weights/cnn-0.pt
+!outputs/weights/transformer-0.pt

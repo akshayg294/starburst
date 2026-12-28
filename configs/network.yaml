@@ -1,0 +1,62 @@
+# Size of the networks
+network:
+  widths: [16, 32, 64, 128]
+  depths: [1, 1, 2, 2]
+  window: 8  # attention window of the Transformer
+  head_width: 16
+  softening: 3.0  # the input is asinh(SNR / softening)
+  clip: [-5, 1000]
+  start_logit: -4.6  # a first guess of 1%
+
+training:
+  # Optimiser
+  tile_px: 256
+  batch: 8
+  rate: 0.002
+  decay: 0.0001
+  warmup: 0.15
+  max_gradient: 5.0
+  streak_tiles: 0.5  # share of the tiles placed around a streak
+
+  # Largest random changes of a tile
+  extra_noise: 0.5
+  gain_change: 0.1
+  sky_change: 0.1
+
+  # Target maps and loss
+  centre_sigma: [0.8, 1.5]  # for blobs and streaks
+  mask_width: 0.35
+  ignore_cells: 2.5
+  length_scale_px: 16
+  weights: {offset: 0.5, direction: 1.0, length: 1.0, mask: 1.0}
+
+  # Validation and use of the machine
+  val_tiles: 96
+  val_seed: 20261226
+  log_every: 100
+  threads: 7
+  parallel: 4
+
+  # Every recipe is trained with every seed (checked: labels that passed the catalogue check)
+  seeds: [0, 1, 2]
+  recipes:
+    raw_labels: {kind: cnn, labels: classical, augment: false, synthetic: false, steps: 1600}
+    checked_labels: {kind: cnn, labels: checked, augment: false, synthetic: false, steps: 1600}
+    turned: {kind: cnn, labels: checked, augment: true, synthetic: false, steps: 1600}
+    synthetic: {kind: cnn, labels: checked, augment: true, synthetic: true, steps: 1600}
+    cnn: {kind: cnn, labels: checked, augment: true, synthetic: true, steps: 6400}
+    transformer: {kind: transformer, labels: checked, augment: true, synthetic: true, steps: 1600}
+
+# Running a network on a full frame
+tiling:
+  tile_px: 1024
+  overlap_px: 128
+  batch: 4
+  min_score: 0.05
+  peak_cells: [1, 4]  # smallest distance between two blobs and two streaks
+
+# Combined detector
+combine:
+  network: cnn-0
+  min_confidence: 0.1
+  accept: 0.5  # lowest confidence that is reported, for all detectors

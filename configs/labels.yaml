@@ -1,0 +1,52 @@
+# Star catalogue and the position of its stars in each frame
+stars:
+  # Download from the Gaia archive
+  archive: https://gea.esac.esa.int/tap-server/tap/sync
+  max_rows: 50000
+  retry_s: [5, 10, 20, 40, 60, 60, 60, 60]
+  faintest: 12.5  # magnitude
+  bright: 7.0  # brighter stars come from Hipparcos
+  dec_edges: [53, 62, 72, 86]
+  box_deg: 20
+  same_star_deg: 0.004
+
+  # Direction of the cameras
+  longitude_deg: 77.46723207
+  drift_s: 400
+  first_drift_px: 100
+
+  # Position of the stars
+  solve_magnitude: 8.5
+  vote_px: 240
+  fit_steps:  # faintest magnitude, largest distance in pixels, order of the polynomial
+    - [8.5, 60, 1]
+    - [8.5, 25, 2]
+    - [8.5, 10, 3]
+    - [8.5, 4, 3]
+    - [10.5, 2.5, 4]
+    - [10.5, 2.5, 4]
+    - [10.5, 2.5, 4]
+  min_matches: 30
+  border_px: 8
+  scale_magnitudes: [6.5, 10.0]
+  min_snr: 2.0
+
+# Training labels: objects between two limits are not sure and are ignored
+labels:
+  star_snr: [2.5, 6.0]
+  streak_snr: 10.0
+  star_share: [0.3, 0.6]  # share of the light that stars explain
+  box_fwhm: 2.0
+
+# Synthetic stars and streaks, added to copies of each frame
+synthetic:
+  copies: 2
+  blobs: 400
+  streaks: 400
+  blob_snr: [4.0, 60.0]
+  streak_snr: [5.0, 150.0]
+  length_px: [9.0, 75.0]
+  blur: [0.9, 1.4]  # width compared with a star
+  slope: 0.4  # how much brighter one end can be than the middle
+  border_px: 40
+  min_gap_px: 12.0
